@@ -1,0 +1,50 @@
+(function () {
+  // ----- 현재 보고 있는 섹션을 메뉴에 표시 -----
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var sections = links
+    .map(function (link) {
+      return document.getElementById(link.getAttribute('href').slice(1));
+    })
+    .filter(Boolean);
+  if (!sections.length) return;
+
+  function setCurrent(id) {
+    links.forEach(function (link) {
+      if (link.getAttribute('href') === '#' + id) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  // 화면 위쪽 30% 선을 지난 마지막 섹션이 현재 섹션이다.
+  // 맨 아래까지 내리면 짧은 마지막 섹션은 그 선에 닿지 못하므로 따로 처리한다.
+  function update() {
+    var doc = document.documentElement;
+    var atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 2;
+    var current = sections[0];
+
+    if (atBottom) {
+      current = sections[sections.length - 1];
+    } else {
+      var line = window.innerHeight * 0.3;
+      sections.forEach(function (section) {
+        if (section.getBoundingClientRect().top <= line) current = section;
+      });
+    }
+    setCurrent(current.id);
+  }
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      ticking = false;
+      update();
+    });
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  window.addEventListener('load', update);
+  update();
+})();
