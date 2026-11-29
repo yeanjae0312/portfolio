@@ -439,6 +439,12 @@ a {
   margin-top: 40px;
 }
 
+/* 본문 안의 코드 조각 */
+code {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.9em;
+}
+
 /* 아직 채우지 않은 자리. 내용을 쓰면 todo 클래스를 지운다. */
 .todo {
   padding: 10px 14px;
