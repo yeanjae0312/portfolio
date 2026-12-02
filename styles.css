@@ -340,7 +340,7 @@ a {
   counter-reset: step;
 }
 
-.steps li {
+.steps > li {
   display: grid;
   grid-template-columns: 9.5rem minmax(0, 1fr);
   column-gap: 24px;
@@ -348,7 +348,7 @@ a {
   border-bottom: 1px solid var(--line);
 }
 
-.steps li:first-child {
+.steps > li:first-child {
   padding-top: 0;
 }
 
@@ -359,6 +359,35 @@ a {
 
 .steps p {
   color: var(--muted);
+}
+
+/* ---------- 요점 목록 ---------- */
+.points li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.9375rem;
+}
+
+.points li + li {
+  margin-top: 6px;
+}
+
+.points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.82em;
+  width: 8px;
+  height: 1px;
+  background: var(--faint);
+}
+
+.steps .points {
+  color: var(--muted);
+}
+
+dd > .points:not(:first-child) {
+  margin-top: 8px;
 }
 
 /* ---------- 표 형태 목록 ---------- */
@@ -505,12 +534,12 @@ dd > .todo:first-child {
   color: var(--muted);
 }
 
-.features li {
+.features > li {
   padding: 20px 0;
   border-bottom: 1px solid var(--line);
 }
 
-.features li:first-child {
+.features > li:first-child {
   padding-top: 0;
 }
 
@@ -518,6 +547,12 @@ dd > .todo:first-child {
   margin-bottom: 10px;
   font-size: 1.0625rem;
   font-weight: 600;
+}
+
+.features p {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 0.9375rem;
 }
 
 .case + .case {
@@ -622,7 +657,7 @@ dd > .todo:first-child {
   }
 
   .project,
-  .steps li,
+  .steps > li,
   .specs > div {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 6px;
