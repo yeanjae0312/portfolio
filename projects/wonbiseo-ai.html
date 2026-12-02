@@ -33,6 +33,9 @@
         </nav>
       </div>
 
+      <div class="side__bottom">
+        <a class="ext" href="mailto:yeanjae0312@gmail.com">yeanjae0312@gmail.com</a>
+      </div>
     </header>
 
     <main id="main" class="main">
@@ -46,7 +49,7 @@
           <div><dt>소속</dt><dd>그로비랩스</dd></div>
           <div><dt>역할</dt><dd>프론트엔드 개발
             <ul class="points">
-              <li>고객 웹: 일일 놀이 일지, 원아 관찰 기록, 원아 관리, 인증 화면</li>
+              <li>고객 웹: 일일 놀이 계획 및 기록, 원아 관찰 기록, 원아 관리, 인증 화면</li>
               <li>iOS/Android 앱 웹뷰 연동</li>
               <li>공통 UI 패키지와 디자인 토큰</li>
               <li>관리자 웹: 회원·기관 관리, 약관·메시지 템플릿 관리</li>
@@ -62,7 +65,7 @@
         <div class="shots">
           <figure class="shot">
             <img src="../images/wonbiseo-ai/play-log.png" alt="원비서AI 일일 놀이 계획 및 기록 화면" width="1152" height="825" loading="lazy">
-            <figcaption>일일 놀이 일지. 주차별 문서 조회와 한 주 문서 PDF 인쇄.</figcaption>
+            <figcaption>일일 놀이 계획 및 기록. 주차별 문서 조회와 한 주 문서 PDF 인쇄.</figcaption>
           </figure>
           <figure class="shot">
             <img src="../images/wonbiseo-ai/observation.png" alt="원비서AI 원아 관찰 기록 화면" width="1440" height="900" loading="lazy">
@@ -83,59 +86,64 @@
         <h2 id="features-h" class="section__title">주요 기능</h2>
         <ul class="features">
           <li>
-            <h3>일일 놀이 일지·원아 관찰 기록</h3>
+            <h3>공통 UI 패키지</h3>
+            <p>여러 화면에서 함께 쓰는 버튼, 입력창, 팝업 등을 한곳에 모은 컴포넌트 모음입니다.</p>
             <ul class="points">
-              <li>일일 놀이 일지: 양식 등록, 주차 목록, 문서 조회</li>
-              <li>한 주의 문서를 PDF 한 벌로 묶어 인쇄</li>
-              <li>원아 관찰 기록: 목록, 상세, 문서 화면</li>
-              <li>수정 충돌은 덮어쓰기 확인으로, 삭제된 기록은 안내로 나눠 처리</li>
-            </ul>
-          </li>
-          <li>
-            <h3>원아 관리</h3>
-            <ul class="points">
-              <li>목록, 다건 등록, 상세, 수정, 퇴소, 삭제 화면과 API 연동</li>
-              <li>PC는 팝업, 모바일은 전체 화면으로 대응</li>
-            </ul>
-          </li>
-          <li>
-            <h3>iOS/Android 앱 웹뷰 연동</h3>
-            <ul class="points">
-              <li>웹뷰에서 만든 PDF를 조각으로 나눠 앱에 전달, 끝·실패 메시지 분리</li>
-              <li>앱이 넘긴 토큰을 서버에서 확인한 뒤 웹뷰 전용 암호화 쿠키로 바꾸는 진입 라우트</li>
-              <li>웹과 앱 사이의 연동 규약 문서화</li>
+              <li>Figma 디자인의 색과 글자 규칙을 코드 값(디자인 토큰)으로 옮겨 모든 화면에 같은 스타일 적용</li>
+              <li>버튼, 입력창, 선택 상자, 팝업, 알림, 날짜 선택 등 공통 컴포넌트 개발</li>
+              <li>Storybook으로 컴포넌트별 사용 예시 문서화</li>
             </ul>
           </li>
           <li>
             <h3>회원가입·로그인·아이디 찾기·비밀번호 재설정</h3>
+            <p>교사와 원장이 계정을 만들고 로그인하는 화면입니다.</p>
             <ul class="points">
-              <li>로그인, 아이디 찾기·비밀번호 재설정 6화면, 교사 회원가입 8화면, 원장 원 등록 5화면</li>
-              <li>본인확인(인증번호 발송·재발송·검증) 연결, 타이머는 서버가 준 만료 시각으로 계산</li>
-              <li>가입 확정과 로그인을 한 요청으로 처리해 가입 직후 자동 로그인</li>
-              <li>로그인 실패를 자격 오류, 잠금, 제한, 서버 장애로 나눠 안내</li>
+              <li>교사 회원가입, 원장의 유치원 등록, 아이디 찾기, 비밀번호 재설정 화면 개발</li>
+              <li>휴대폰 인증번호로 본인 확인</li>
+              <li>가입을 마치면 바로 로그인된 상태로 시작</li>
             </ul>
           </li>
           <li>
-            <h3>공통 UI 패키지</h3>
+            <h3>iOS/Android 앱 웹뷰 연동</h3>
+            <p>모바일 앱 안에서 웹 화면을 그대로 보여 주기 위한 연동입니다.</p>
             <ul class="points">
-              <li>Figma 디자인 시스템을 원시 팔레트와 시맨틱 슬롯 2층 토큰으로 옮겨 Tailwind 테마에 연결</li>
-              <li>Button, TextField, SelectBox, Modal, BottomSheet, Toast, DatePicker 등 공통 컴포넌트</li>
-              <li>Storybook에 토큰 카탈로그와 컴포넌트 스토리 정리</li>
+              <li>앱에서 로그인한 사용자가 웹 화면에서 다시 로그인하지 않도록 인증 연결</li>
+              <li>웹 화면에서 만든 PDF 문서를 앱으로 전달</li>
+              <li>큰 파일은 여러 조각으로 나눠 보내 저사양 기기에서도 전달되도록 처리</li>
             </ul>
           </li>
           <li>
-            <h3>테스트</h3>
+            <h3>일일 놀이 계획 및 기록·원아 관찰 기록</h3>
+            <p>교사가 매일 작성하는 놀이 계획·기록 문서와 아이별 관찰 기록을 관리하는 화면입니다.</p>
             <ul class="points">
-              <li>화면, BFF 라우트, 계약 스키마의 Vitest 테스트</li>
-              <li>로그인, 온보딩, 가입, 아이디 찾기·비밀번호 재설정 흐름의 Playwright E2E</li>
+              <li>주차별 문서 목록, 문서 조회, 양식 등록</li>
+              <li>한 주 분량의 문서를 PDF 하나로 묶어 인쇄</li>
+              <li>아이별 관찰 기록의 목록, 상세, 문서 화면</li>
+            </ul>
+          </li>
+          <li>
+            <h3>원아 관리</h3>
+            <p>반에 속한 아이들의 정보를 등록하고 관리하는 화면입니다.</p>
+            <ul class="points">
+              <li>여러 명 한 번에 등록, 상세 조회, 수정, 퇴소 처리, 삭제</li>
+              <li>PC에서는 팝업, 모바일에서는 전체 화면으로 표시</li>
             </ul>
           </li>
           <li>
             <h3>관리자 웹</h3>
+            <p>서비스 운영자가 회원과 유치원을 관리하는 사이트입니다.</p>
             <ul class="points">
-              <li>회원 관리, 기관 관리 화면과 API 연동</li>
-              <li>약관 버전 관리, 메시지 템플릿 관리</li>
+              <li>회원 관리, 기관(유치원) 관리 화면</li>
+              <li>약관 버전 관리, 안내 메시지 템플릿 관리</li>
               <li>관리자 가입, 아이디 찾기·비밀번호 재설정, 마이페이지</li>
+            </ul>
+          </li>
+          <li>
+            <h3>테스트</h3>
+            <p>기능이 의도대로 동작하는지 자동으로 확인하는 코드입니다.</p>
+            <ul class="points">
+              <li>화면과 서버 연동 코드의 단위 테스트 (Vitest)</li>
+              <li>로그인, 가입, 아이디 찾기 등 실제 사용 흐름을 브라우저에서 검증하는 E2E 테스트 (Playwright)</li>
             </ul>
           </li>
         </ul>
@@ -150,12 +158,12 @@
             <div><dt>해결</dt><dd>
               <ul class="points">
                 <li>요청·응답을 공용 계약 패키지에 Zod 스키마로 정의하고, BFF가 요청 본문과 업스트림 응답을 검증</li>
-                <li>요청은 모르는 필드를 거절하는 strict 스키마, 응답은 백엔드가 필드를 추가해도 파싱되도록 strict 없이 정의</li>
+                <li>요청은 모르는 필드를 거절하는 strict 스키마로, 응답은 백엔드가 필드를 추가해도 파싱되도록 strict 없이 정의</li>
                 <li>검증을 통과한 본문에 서버만 아는 값(CDN 표시용 주소)을 더하는 응답 가공 단계 추가</li>
                 <li>업스트림 실패 본문은 버리고, 허용 스키마를 선언한 엔드포인트만 오류 상세 전달</li>
               </ul>
             </dd></div>
-            <div><dt>결과</dt><dd>목 서버와 실서버에서 화면이 같은 응답 모양을 받습니다. 백엔드가 응답에 필드를 추가해도 기존 화면은 그대로 동작합니다.</dd></div>
+            <div><dt>결과</dt><dd>목 서버와 실제 서버에서 화면이 같은 응답 모양을 받습니다. 백엔드가 응답에 필드를 추가해도 기존 화면은 그대로 동작합니다.</dd></div>
           </dl>
         </article>
         <article class="case">

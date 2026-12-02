@@ -549,6 +549,12 @@ dd > .todo:first-child {
   font-weight: 600;
 }
 
+.features p {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
 .case + .case {
   margin-top: 56px;
 }
