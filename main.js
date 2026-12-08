@@ -48,3 +48,41 @@
   window.addEventListener('load', update);
   update();
 })();
+
+// ----- 캡처 이미지를 누르면 크게 보기 -----
+(function () {
+  var images = document.querySelectorAll('.shot img');
+  if (!images.length || !window.HTMLDialogElement) return;
+
+  var dialog = document.createElement('dialog');
+  dialog.className = 'lightbox';
+  dialog.setAttribute('aria-label', '이미지 크게 보기');
+  var big = document.createElement('img');
+  dialog.appendChild(big);
+  document.body.appendChild(dialog);
+
+  // 이미지든 바깥이든 누르면 닫는다. Esc 는 dialog 가 처리한다.
+  dialog.addEventListener('click', function () {
+    dialog.close();
+  });
+
+  function open(img) {
+    big.src = img.currentSrc || img.src;
+    big.alt = img.alt;
+    dialog.showModal();
+  }
+
+  Array.prototype.forEach.call(images, function (img) {
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.addEventListener('click', function () {
+      open(img);
+    });
+    img.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        open(img);
+      }
+    });
+  });
+})();
