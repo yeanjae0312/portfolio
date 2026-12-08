@@ -68,16 +68,24 @@
             <figcaption>일일 놀이 계획 및 기록. 주차별 문서 조회와 한 주 문서 PDF 인쇄.</figcaption>
           </figure>
           <figure class="shot">
-            <img src="../images/wonbiseo-ai/observation.png" alt="원비서AI 원아 관찰 기록 화면" width="1440" height="900" loading="lazy">
-            <figcaption>원아 관찰 기록 목록. 원아별 기록 건수와 마지막 기록 뒤 지난 날짜 표시. (로컬 목 서버의 예시 데이터)</figcaption>
+            <img src="../images/wonbiseo-ai/tokens.png" alt="Storybook의 디자인 토큰 카탈로그 화면" width="1440" height="900" loading="lazy">
+            <figcaption>디자인 토큰. Figma의 색 규칙을 코드 값으로 옮기고 Storybook에서 확인.</figcaption>
           </figure>
           <figure class="shot">
-            <img src="../images/wonbiseo-ai/children.png" alt="원비서AI 원아 관리 화면" width="1440" height="900" loading="lazy">
-            <figcaption>원아 관리. 목록, 다건 등록, 상세, 수정, 퇴소, 삭제. (로컬 목 서버의 예시 데이터)</figcaption>
+            <img src="../images/wonbiseo-ai/webview.png" alt="모바일 앱의 일일 놀이 계획 및 기록 화면과 PDF 미리보기 화면" width="1200" height="750" loading="lazy">
+            <figcaption>모바일 앱 화면. 인쇄하기를 누르면 웹뷰에서 만든 PDF가 미리보기로 열림.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../images/wonbiseo-ai/webview-pdf.svg" alt="앱과 웹뷰 사이의 PDF 전달 흐름도" width="1200" height="750" loading="lazy">
+            <figcaption>앱 웹뷰 연동 흐름. 일일 놀이 계획 및 기록을 웹뷰에서 PDF로 만들어 조각으로 나눠 앱에 전달.</figcaption>
           </figure>
           <figure class="shot">
             <img src="../images/wonbiseo-ai/login.png" alt="원비서AI 로그인 화면" width="1440" height="900" loading="lazy">
             <figcaption>로그인. 아이디 찾기, 비밀번호 재설정, 교사 회원가입, 원장 원 등록으로 연결.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../images/wonbiseo-ai/auth-bff.svg" alt="브라우저, BFF, 인증 서버 사이의 인증 구조도" width="1200" height="750" loading="lazy">
+            <figcaption>인증 구조. 브라우저는 BFF만 호출하고 로그인 토큰은 서버에서만 사용.</figcaption>
           </figure>
         </div>
       </section>
@@ -91,7 +99,7 @@
             <ul class="points">
               <li>Figma 디자인의 색과 글자 규칙을 코드 값(디자인 토큰)으로 옮겨 모든 화면에 같은 스타일 적용</li>
               <li>버튼, 입력창, 선택 상자, 팝업, 알림, 날짜 선택 등 공통 컴포넌트 개발</li>
-              <li>Storybook으로 컴포넌트별 사용 예시 문서화</li>
+              <li>Storybook에서 컴포넌트를 상태별로 확인하며 개발</li>
             </ul>
           </li>
           <li>
@@ -101,6 +109,7 @@
               <li>교사 회원가입, 원장의 유치원 등록, 아이디 찾기, 비밀번호 재설정 화면 개발</li>
               <li>휴대폰 인증번호로 본인 확인</li>
               <li>가입을 마치면 바로 로그인된 상태로 시작</li>
+              <li>인증은 BFF(Next.js Route Handler)로 구성: 브라우저는 BFF만 호출하고, 로그인 토큰은 서버에서만 다뤄 브라우저에 노출하지 않음</li>
             </ul>
           </li>
           <li>
@@ -113,20 +122,13 @@
             </ul>
           </li>
           <li>
-            <h3>일일 놀이 계획 및 기록·원아 관찰 기록</h3>
-            <p>교사가 매일 작성하는 놀이 계획·기록 문서와 아이별 관찰 기록을 관리하는 화면입니다.</p>
+            <h3>일일 놀이 계획 및 기록·원아 관찰 기록·원아 관리</h3>
+            <p>교사가 매일 작성하는 놀이 계획·기록 문서와 아이별 관찰 기록, 반에 속한 아이들의 정보를 관리하는 화면입니다.</p>
             <ul class="points">
-              <li>주차별 문서 목록, 문서 조회, 양식 등록</li>
-              <li>한 주 분량의 문서를 PDF 하나로 묶어 인쇄</li>
-              <li>아이별 관찰 기록의 목록, 상세, 문서 화면</li>
-            </ul>
-          </li>
-          <li>
-            <h3>원아 관리</h3>
-            <p>반에 속한 아이들의 정보를 등록하고 관리하는 화면입니다.</p>
-            <ul class="points">
-              <li>여러 명 한 번에 등록, 상세 조회, 수정, 퇴소 처리, 삭제</li>
-              <li>PC에서는 팝업, 모바일에서는 전체 화면으로 표시</li>
+              <li>일일 놀이 계획 및 기록: 주차별 문서 목록, 문서 조회, 양식 등록, 한 주 분량의 문서를 PDF 하나로 묶어 인쇄</li>
+              <li>원아 관찰 기록: 아이별 목록, 상세, 문서 화면</li>
+              <li>원아 관리: 여러 명 한 번에 등록, 상세 조회, 수정, 퇴소 처리, 삭제</li>
+              <li>원아 관리 화면은 PC에서는 팝업, 모바일에서는 전체 화면으로 표시</li>
             </ul>
           </li>
           <li>

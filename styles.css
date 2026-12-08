@@ -501,7 +501,9 @@ dd > .todo:first-child {
 
 .shots {
   display: grid;
-  gap: 40px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 20px;
+  align-items: start;
 }
 
 .shot {
@@ -513,6 +515,32 @@ dd > .todo:first-child {
   width: 100%;
   height: auto;
   border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.shot img {
+  cursor: zoom-in;
+}
+
+.lightbox {
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-out;
+}
+
+.lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.lightbox img {
+  display: block;
+  max-width: 94vw;
+  max-height: 92vh;
+  width: auto;
+  height: auto;
   border-radius: 6px;
 }
 
@@ -647,6 +675,10 @@ dd > .todo:first-child {
 }
 
 @media (max-width: 600px) {
+  .shots {
+    grid-template-columns: 1fr;
+  }
+
   .page {
     padding: 0 16px;
   }
