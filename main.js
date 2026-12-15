@@ -69,6 +69,8 @@
   function open(img) {
     big.src = img.currentSrc || img.src;
     big.alt = img.alt;
+    dialog.classList.toggle('lightbox--long', !!img.closest('.shot--long'));
+    dialog.scrollTop = 0;
     dialog.showModal();
   }
 
